@@ -1,11 +1,27 @@
 <script setup>
-import { defineAsyncComponent, ref } from "vue"
+import { defineAsyncComponent, onMounted, ref } from "vue"
 import { steps, trades } from "../domain/catalog"
 import { posts } from "../domain/posts"
 
 const IsoDiorama = defineAsyncComponent(() => import("../components/IsoDiorama.vue"))
 
 const scene = ref("clinic")
+
+onMounted(() => {
+  const sections = document.querySelectorAll(".block")
+  const seen = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in")
+          seen.unobserve(entry.target)
+        }
+      })
+    },
+    { threshold: 0.18, rootMargin: "0px 0px -8% 0px" },
+  )
+  sections.forEach((section) => seen.observe(section))
+})
 
 const scenes = {
   shop: [
@@ -104,9 +120,11 @@ const scenes = {
           <button type="button" :class="{ on: scene === 'shop' }" @click="scene = 'shop'">مغازه</button>
         </div>
       </div>
-      <div class="dialogue">
-        <p v-for="line in scenes[scene]" :key="line.text" :class="line.role">{{ line.text }}</p>
-      </div>
+      <Transition name="swap" mode="out-in">
+        <div :key="scene" class="dialogue">
+          <p v-for="line in scenes[scene]" :key="line.text" :class="line.role">{{ line.text }}</p>
+        </div>
+      </Transition>
     </section>
   </div>
 </template>
@@ -240,6 +258,53 @@ h1 {
 
 .block {
   padding: 72px 0 10px;
+  opacity: 0;
+  transform: translateY(36px);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.block.in {
+  opacity: 1;
+  transform: none;
+}
+
+.block.in .flow li,
+.block.in .grid article,
+.block.in .posts article {
+  animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.block.in .flow li:nth-child(2),
+.block.in .grid article:nth-child(2),
+.block.in .posts article:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.block.in .flow li:nth-child(3),
+.block.in .grid article:nth-child(3),
+.block.in .posts article:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+.block.in .grid article:nth-child(4) {
+  animation-delay: 0.24s;
+}
+
+.block.in .grid article:nth-child(5) {
+  animation-delay: 0.32s;
+}
+
+.swap-enter-active,
+.swap-leave-active {
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.swap-enter-from,
+.swap-leave-to {
+  opacity: 0;
+  transform: translateY(10px);
 }
 
 .flow {
