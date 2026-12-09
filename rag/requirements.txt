@@ -11,4 +11,4 @@ sentence-transformers
 
 openai
 pypdf
-python-docx
+
