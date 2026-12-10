@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("vamo.theme")
+        var dark = window.matchMedia("(prefers-color-scheme: dark)").matches
+        document.documentElement.dataset.theme = saved || (dark ? "dark" : "light")
+      })()
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="وَمو دستیار هوشمند کسب‌وکار است؛ از مغازه تا مطب، با یک گفتگوی کوتاه ساخته می‌شود."
+    />
+    <title>وَمو — دستیار هوشمند کسب‌وکار</title>
+    <link rel="preload" href="/fonts/DastkhatFaNum-Regular.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="/fonts/DastkhatFaNum-Bold.ttf" as="font" type="font/ttf" crossorigin />
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+node_modules
+dist
+.cursor
+.vscode
+blender-skills
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
