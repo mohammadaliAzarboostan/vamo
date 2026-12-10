@@ -1,0 +1,22 @@
+restart: unless-stopped
+
+envirment:
+  POSTGRES_DB: vamo_db
+  POSTGRES_USER : vamo_user
+  POSTGRES_PASSWORD : ${POSTGRES_PASSWORD}
+
+  ports:
+    - "5432:5432"
+
+  volumes:
+    - postgres_data:/var/lib/postgresql/data
+  
+  health_check:
+    test: ["CMD_SHELL","pg_isready -U vamo_user -d vamo_db"]
+    interval: 5s
+    timeout : 5s
+    retries : 5
+
+
+volumes:
+  postgres_data
