@@ -1,10 +1,71 @@
-node_modules
-dist
-.cursor
-.vscode
-blender-skills
+# Node.js / Vue / Vite
+node_modules/
+dist/
+*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# Python Virtual Environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python Build Artifacts
+build/
+*.egg-info/
+.eggs/
+
+# Python Testing & Linting
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
 .env
 .env.*
+!.env.example
+
+
+# Logs
 *.log
+logs/
+
+# IDEs & Editors
+.cursor/
+.vscode/
+.idea/
+
+
+# Blender Skills
+blender-skills
+
+
+# Operating Systems
 .DS_Store
 Thumbs.db
+desktop.ini
+
+
+# Temporary Files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+
+# Docker
+.docker/
+
+
+# Local Databases
+*.sqlite
+*.sqlite3
+*.db
