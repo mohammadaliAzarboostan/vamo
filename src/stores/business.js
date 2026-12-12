@@ -6,6 +6,7 @@ const storageKey = "vamo.business"
 
 function emptyProfile() {
   return {
+    id: "",
     trade: "",
     name: "",
     city: "",
@@ -13,6 +14,10 @@ function emptyProfile() {
     offerings: "",
     hours: "",
   }
+}
+
+function createBusinessId() {
+  return `biz${Math.random().toString(16).slice(2)}${Date.now().toString(16)}`
 }
 
 function loadState() {
@@ -82,10 +87,12 @@ export const useBusinessStore = defineStore("business", {
       this.step = advance(this.step)
 
       if (this.step === "done") {
+        if (!this.profile.id) this.profile.id = createBusinessId()
         this.pushInterview(farewell(this.profile.name))
         this.customerThread = [
           { key: createId(), role: "assistant", text: greetCustomer(this.profile) },
         ]
+        this.syncKnowledge()
       } else {
         const prompt = nextPrompt(this.step)
         if (prompt) this.pushInterview(prompt)
@@ -93,18 +100,44 @@ export const useBusinessStore = defineStore("business", {
 
       this.persist()
     },
-    askCustomer(question) {
-      this.customerThread.push({ key: createId(), role: "guest", text: question.trim() })
-      this.customerThread.push({
-        key: createId(),
-        role: "assistant",
-        text: replyToCustomer(this.profile, question),
-      })
+    async syncKnowledge() {
+      if (!this.profile.id || !this.profile.name) return
+      try {
+        await fetch(`/api/v1/businesses/${this.profile.id}/knowledge`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(this.profile),
+        })
+      } catch {
+        // The desk still answers from local knowledge if the API is down.
+      }
+    },
+    async askCustomer(question) {
+      const text = question.trim()
+      this.customerThread.push({ key: createId(), role: "guest", text })
+      let answer = replyToCustomer(this.profile, text)
+      if (this.profile.id) {
+        try {
+          const response = await fetch(`/api/v1/businesses/${this.profile.id}/chat`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ question: text, tone: this.profile.tone || "محترمانه" }),
+          })
+          if (response.ok) {
+            const data = await response.json()
+            if (data.answer) answer = data.answer
+          }
+        } catch {
+          // Keep the local grounded reply.
+        }
+      }
+      this.customerThread.push({ key: createId(), role: "assistant", text: answer })
       this.persist()
     },
     updateKnowledge(patch) {
       this.profile = { ...this.profile, ...patch }
       this.persist()
+      this.syncKnowledge()
     },
     reset() {
       this.step = "trade"

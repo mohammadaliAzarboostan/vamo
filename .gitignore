@@ -65,6 +65,9 @@ desktop.ini
 .docker/
 
 
+# Generated index
+backend/data/
+
 # Local Databases
 *.sqlite
 *.sqlite3
