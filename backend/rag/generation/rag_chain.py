@@ -15,7 +15,11 @@ class RAGChain:
                 "answer": "این را در دانش همین کسب‌وکار پیدا نکردم.",
                 "sources": [],
             }
-        context = "\n\n".join(document["text"] for document in documents)
+        blocks = []
+        for index, document in enumerate(documents, start=1):
+            source = (document.get("metadata") or {}).get("source") or "دانش"
+            blocks.append(f"[{index}] منبع: {source}\n{document['text']}")
+        context = "\n\n".join(blocks)
         generated = self.llm.generate(build_prompt(question, context, tone))
-        answer = generated or f"بر اساس دانش ثبت‌شده: {context}"
+        answer = generated or f"بر اساس دانش ثبت‌شده: {documents[0]['text']}"
         return {"answer": answer, "sources": documents}

@@ -12,6 +12,7 @@ class DocumentIndexer:
         documents: list[str] = []
         metadatas: list[dict] = []
         for source, text in items:
+            vector_store.delete_source(business_id, source)
             for index, chunk in enumerate(chunker.split_text(text)):
                 ids.append(f"{business_id}:{source}:{index}")
                 documents.append(chunk)

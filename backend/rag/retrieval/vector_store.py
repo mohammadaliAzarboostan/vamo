@@ -39,6 +39,16 @@ class VectorStore:
         self.rows = list(existing.values())
         self._save()
 
+    def delete_source(self, business_id: str, source: str) -> None:
+        self.rows = [
+            row for row in self.rows
+            if not (
+                (row.get("metadata") or {}).get("business_id") == business_id
+                and (row.get("metadata") or {}).get("source") == source
+            )
+        ]
+        self._save()
+
     def search(self, query_embedding, top_k=None, where=None):
         scored = []
         for row in self.rows:

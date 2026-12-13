@@ -1,46 +1,26 @@
-
-from sentence_transformers import CrossEncoder
+from backend.rag.text_norm import expand_query_tokens, tokens
 
 
 class Reranker:
-    def __init__(
-        self,
-        model_name: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
-    ):
-        self.model = CrossEncoder(model_name)
+    """Token-overlap rerank. No downloaded cross-encoder, so the app still boots offline."""
 
-    def rerank(
-        self,
-        query: str,
-        documents: list[dict],
-        top_k: int = 5
-    ) -> list[dict]:
-
+    def rerank(self, query: str, documents: list[dict], top_k: int = 5) -> list[dict]:
         if not query or not documents:
             return []
 
-        pairs = [
-            (query, document["content"])
-            for document in documents
-        ]
+        query_tokens = expand_query_tokens(query)
+        ranked = []
+        for document in documents:
+            text_tokens = set(tokens(document.get("content") or document.get("text") or ""))
+            overlap = sum(1 for token in query_tokens if token in text_tokens)
+            coverage = overlap / len(query_tokens) if query_tokens else 0.0
+            updated = document.copy()
+            lexical = coverage
+            updated["rerank_score"] = 0.7 * lexical + 0.3 * float(document.get("score") or 0)
+            ranked.append(updated)
 
-        scores = self.model.predict(pairs)
-
-        ranked_documents = []
-
-        for document, score in zip(documents, scores):
-            ranked_document = document.copy()
-            ranked_document["rerank_score"] = float(score)
-
-            ranked_documents.append(ranked_document)
-
-        ranked_documents.sort(
-            key=lambda item: item["rerank_score"],
-            reverse=True
-        )
-
-        return ranked_documents[:top_k]
+        ranked.sort(key=lambda item: (item["rerank_score"], -item.get("distance", 1.0)), reverse=True)
+        return ranked[:top_k]
 
 
 reranker = Reranker()
- 
