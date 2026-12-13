@@ -20,6 +20,8 @@ const { theme, toggle } = useTheme()
         <a href="/#blog">وبلاگ</a>
         <RouterLink to="/studio" :class="{ on: route.name === 'studio' }">ساخت دستیار</RouterLink>
         <RouterLink to="/desk" :class="{ on: route.name === 'desk' }">میز کار</RouterLink>
+        <RouterLink to="/#plans">پلن‌ها</RouterLink>
+        <RouterLink to="/account" :class="{ on: route.name === 'account' }">اکانت</RouterLink>
       </nav>
       <div class="actions">
       <button

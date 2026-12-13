@@ -18,6 +18,8 @@ import { posts } from "../domain/posts"
           <RouterLink to="/desk">میز کار</RouterLink>
           <RouterLink to="/#trades">کسب‌وکارها</RouterLink>
           <RouterLink to="/#flow">مسیر ساخت</RouterLink>
+          <RouterLink to="/#plans">پلن‌ها</RouterLink>
+          <RouterLink to="/account">اکانت</RouterLink>
         </nav>
         <nav aria-label="وبلاگ">
           <h2>وبلاگ</h2>

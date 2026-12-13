@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from backend.api.routes.accounts import router as accounts_router
 from backend.api.routes.assistant import router as assistant_router
 from backend.api.routes.health import router as health_router
 from backend.core.config import settings
@@ -13,6 +14,7 @@ app.add_middleware(
     allow_headers=["Content-Type"],
 )
 app.include_router(health_router, prefix=settings.APP_PREFIX)
+app.include_router(accounts_router, prefix=settings.APP_PREFIX)
 app.include_router(assistant_router, prefix=settings.APP_PREFIX)
 
 

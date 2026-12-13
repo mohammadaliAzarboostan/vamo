@@ -1,8 +1,10 @@
 import { createRouter, createWebHistory } from "vue-router"
 import { useBusinessStore } from "../stores/business"
+import AccountView from "../views/AccountView.vue"
 import DeskView from "../views/DeskView.vue"
 import HomeView from "../views/HomeView.vue"
 import PostView from "../views/PostView.vue"
+import PublicAssistant from "../views/PublicAssistant.vue"
 import StudioView from "../views/StudioView.vue"
 
 const router = createRouter({
@@ -12,6 +14,8 @@ const router = createRouter({
     { path: "/studio", name: "studio", component: StudioView },
     { path: "/desk", name: "desk", component: DeskView, meta: { requiresReady: true } },
     { path: "/blog/:slug", name: "post", component: PostView },
+    { path: "/account", name: "account", component: AccountView },
+    { path: "/a/:slug", name: "assistant", component: PublicAssistant },
   ],
   scrollBehavior(to, from, saved) {
     if (saved) return saved

@@ -12,6 +12,8 @@ class Settings(BaseSettings):
     APP_PREFIX: str = "/api/v1"
     DATABASE_URL: str = "sqlite+aiosqlite:///./vamo.db"
 
+    KAVENEGAR_API_KEY: str = ""
+    KAVENEGAR_TEMPLATE: str = "vamo-otp"
     LLM_API_KEY: str = ""
     LLM_BASE_URL: str = "https://api.openai.com/v1"
     LLM_MODEL: str = "gpt-4o-mini"

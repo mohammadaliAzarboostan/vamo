@@ -1,6 +1,7 @@
 <script setup>
 import { defineAsyncComponent, onMounted, ref } from "vue"
 import { steps, trades } from "../domain/catalog"
+import { plans } from "../domain/plans"
 import { posts } from "../domain/posts"
 
 const IsoDiorama = defineAsyncComponent(() => import("../components/IsoDiorama.vue"))
@@ -94,6 +95,24 @@ const scenes = {
           <h3>{{ trade.label }}</h3>
           <p class="hint">{{ trade.hint }}</p>
           <p>{{ trade.promise }}</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="plans" class="shell block">
+      <h2>سه پلن، یک دامنه</h2>
+      <p class="muted">مشتری از لینک وَمو با دستیار همان کسب‌وکار حرف می‌زند. اکانت، سقف و نشان را پلن مشخص می‌کند.</p>
+      <div class="plans">
+        <article v-for="plan in plans" :key="plan.id" :class="{ featured: plan.featured }">
+          <span v-if="plan.featured" class="ribbon">پیشنهاد وَمو</span>
+          <p class="fit">{{ plan.fit }}</p>
+          <h3>{{ plan.name }}</h3>
+          <p class="price">{{ plan.price }}</p>
+          <p class="period">{{ plan.period }}</p>
+          <ul>
+            <li v-for="point in plan.points" :key="point">{{ point }}</li>
+          </ul>
+          <RouterLink :to="`/account?plan=${plan.id}`">شروع با {{ plan.name }}</RouterLink>
         </article>
       </div>
     </section>
@@ -345,6 +364,127 @@ h1 {
   margin: 8px 0 0;
 }
 
+.plans {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+.plans article {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  padding: 26px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background:
+    radial-gradient(180px 120px at 100% 0%, color-mix(in srgb, var(--fill) 28%, transparent), transparent 70%),
+    var(--card);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.plans article:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 48px color-mix(in srgb, var(--fill) 22%, transparent);
+}
+
+.plans article.featured {
+  background:
+    radial-gradient(220px 140px at 0% 0%, rgba(255, 255, 255, 0.22), transparent 55%),
+    var(--fill);
+  color: var(--on-fill);
+  border-color: transparent;
+}
+
+.ribbon {
+  align-self: flex-start;
+  margin-bottom: 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+.plans .fit {
+  margin: 0;
+  color: var(--leaf);
+  font-weight: 800;
+}
+
+.plans article.featured .fit,
+.plans article.featured .period {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.plans h3 {
+  font-size: 2rem;
+}
+
+.plans .price {
+  margin: 10px 0 0;
+  font-size: 1.7rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.plans .period {
+  margin: 0 0 8px;
+  color: var(--ink-soft);
+}
+
+.plans ul {
+  margin: 8px 0 18px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.plans li {
+  position: relative;
+  padding-inline-start: 22px;
+}
+
+.plans li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.55em;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--fill);
+}
+
+.plans article.featured li::before {
+  background: white;
+}
+
+.plans a {
+  margin-top: auto;
+  text-align: center;
+  border-radius: 999px;
+  padding: 12px 16px;
+  font-weight: 800;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.plans article.featured a {
+  background: white;
+  color: var(--fill);
+}
+
+.plans a:hover {
+  transform: translateY(-2px);
+}
+
 .posts {
   margin-top: 28px;
   display: grid;
@@ -437,6 +577,7 @@ h1 {
   .sample,
   .flow,
   .grid,
+  .plans,
   .posts {
     grid-template-columns: 1fr;
   }
