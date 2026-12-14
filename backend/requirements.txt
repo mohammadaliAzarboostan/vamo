@@ -8,3 +8,5 @@ python-dotenv
 sqlalchemy[asyncio]
 asyncpg
 alembic
+pytest
+httpx
