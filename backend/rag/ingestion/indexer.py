@@ -1,3 +1,4 @@
+from datetime import datetime, timezone
 from pathlib import Path
 
 from backend.rag.ingestion.chunker import chunker
@@ -16,7 +17,12 @@ class DocumentIndexer:
             for index, chunk in enumerate(chunker.split_text(text)):
                 ids.append(f"{business_id}:{source}:{index}")
                 documents.append(chunk)
-                metadatas.append({"business_id": business_id, "source": source, "chunk_index": index})
+                metadatas.append({
+                    "business_id": business_id,
+                    "source": source,
+                    "chunk_index": index,
+                    "indexed_at": datetime.now(timezone.utc).isoformat(),
+                })
         if not documents:
             return 0
         vector_store.add_documents(

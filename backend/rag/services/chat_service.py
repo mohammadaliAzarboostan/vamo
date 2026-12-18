@@ -36,6 +36,8 @@ class ChatService:
                 "success": True,
                 "answer": result["answer"],
                 "sources": result.get("sources", []),
+                "grounded": result.get("grounded", False),
+                "abstained": result.get("abstained", False),
             }
 
         except Exception as error:

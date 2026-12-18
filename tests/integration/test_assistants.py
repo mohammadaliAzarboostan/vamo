@@ -1,7 +1,3 @@
-import pytest
-
-
-@pytest.mark.skip(reason="دانشجو: با توکن دستیار بساز و GET /api/v1/public/{slug} را ۲۰۰ کن")
 def test_published_assistant_is_readable_without_a_token(client):
     created = client.post(
         "/api/v1/auth/register",

@@ -18,7 +18,7 @@ def client(store):
     return TestClient(app)
 
 
-@pytest.fixture
+@pytest.fixture(autouse=True)
 def index(tmp_path, monkeypatch):
     from backend.rag.retrieval import vector_store as store_module
 

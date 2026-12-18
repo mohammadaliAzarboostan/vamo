@@ -116,6 +116,7 @@ export const useBusinessStore = defineStore("business", {
       const text = question.trim()
       this.customerThread.push({ key: createId(), role: "guest", text })
       let answer = replyToCustomer(this.profile, text)
+      let sources = []
       if (this.profile.id) {
         try {
           const response = await fetch(`/api/v1/businesses/${this.profile.id}/chat`, {
@@ -126,12 +127,13 @@ export const useBusinessStore = defineStore("business", {
           if (response.ok) {
             const data = await response.json()
             if (data.answer) answer = data.answer
+            sources = data.sources || []
           }
         } catch {
           // Keep the local grounded reply.
         }
       }
-      this.customerThread.push({ key: createId(), role: "assistant", text: answer })
+      this.customerThread.push({ key: createId(), role: "assistant", text: answer, sources })
       this.persist()
     },
     updateKnowledge(patch) {

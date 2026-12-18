@@ -15,7 +15,6 @@ def test_empty_text_is_rejected():
         EmbeddingService().embed_text("  ")
 
 
-@pytest.mark.skip(reason="دانشجو: دو جمله با واژه مشترک باید شباهتشان از دو جمله بی‌ربط بیشتر باشد")
 def test_related_sentences_are_closer_than_unrelated_ones():
     service = EmbeddingService()
     hours = service.embed_text("ساعت کاری از نه تا هجده است")

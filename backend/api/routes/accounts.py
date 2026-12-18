@@ -135,4 +135,8 @@ def public_chat(slug: str, payload: PublicChatIn):
     result = chat.send_message(payload.question, assistant["id"], assistant.get("tone") or "محترمانه")
     if not result.get("success"):
         raise HTTPException(status_code=400, detail=result.get("message", "chat failed"))
-    return {"answer": result["answer"]}
+    return {
+        "answer": result["answer"],
+        "sources": result.get("sources", []),
+        "abstained": result.get("abstained", False),
+    }

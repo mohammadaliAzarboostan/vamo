@@ -30,7 +30,6 @@ def test_register_and_login_keep_the_chosen_plan(store):
     assert logged["token"]
 
 
-@pytest.mark.skip(reason="دانشجو: رمز کوتاه‌تر از ۸ نویسه باید ValueError بدهد")
 def test_short_password_is_rejected(store):
     with pytest.raises(ValueError):
         store.register("owner@gmail.com", "short", "counter")

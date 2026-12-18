@@ -32,7 +32,11 @@ async function send() {
       body: JSON.stringify({ question }),
     })
     const data = await response.json()
-    messages.value.push({ role: "assistant", text: data.answer || data.detail || "پاسخی نیامد." })
+    messages.value.push({
+      role: "assistant",
+      text: data.answer || data.detail || "پاسخی نیامد.",
+      sources: data.sources || [],
+    })
   } catch {
     messages.value.push({ role: "assistant", text: "ارتباط با دستیار قطع شد." })
   } finally {
@@ -48,7 +52,10 @@ async function send() {
       <p class="eyebrow">{{ profile.city || "دستیار کسب‌وکار" }}</p>
       <h1>{{ profile.name }}</h1>
       <div class="thread">
-        <p v-for="(message, index) in messages" :key="index" :class="message.role">{{ message.text }}</p>
+        <p v-for="(message, index) in messages" :key="index" :class="message.role">
+          {{ message.text }}
+          <small v-if="message.sources?.length">{{ message.sources.map((item) => item.label).join(" · ") }}</small>
+        </p>
       </div>
       <form @submit.prevent="send">
         <input v-model="draft" placeholder="سؤال مشتری" />
@@ -64,6 +71,7 @@ async function send() {
 h1 { font-size: clamp(2rem, 4vw, 3.2rem); }
 .thread { display: grid; gap: 10px; }
 .thread p { margin: 0; padding: 12px 14px; border-radius: 16px; max-width: 460px; }
+.thread small { display: block; margin-top: 6px; opacity: 0.75; }
 .assistant { background: var(--night); color: var(--cream); }
 .guest { background: var(--sand); justify-self: end; }
 form { display: flex; gap: 8px; }

@@ -38,6 +38,9 @@ watch(
         :class="message.role"
       >
         <p>{{ message.text }}</p>
+        <p v-if="message.sources?.length" class="sources">
+          <span v-for="source in message.sources" :key="source.id">{{ source.label }}</span>
+        </p>
       </article>
       <div v-if="choices.length" class="choices">
         <button
@@ -98,6 +101,21 @@ watch(
 
 .bubble p {
   margin: 0;
+}
+
+.sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 0.78rem;
+  opacity: 0.8;
+}
+
+.sources span {
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 2px 8px;
 }
 
 .bubble.vamo,
