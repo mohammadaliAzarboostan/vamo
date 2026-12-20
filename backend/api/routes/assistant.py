@@ -1,12 +1,18 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException , Depends
 from pydantic import BaseModel, Field
+
+from backend.api.dependencies import (
+    get_chat_service,
+    get_knowledge_service
+)
 
 from backend.rag.services.chat_service import ChatService
 from backend.rag.services.knowledge_service import KnowledgeService
 
-router = APIRouter(prefix="/businesses", tags=["Assistant"])
-knowledge = KnowledgeService()
-chat = ChatService()
+router = APIRouter(
+    prefix="/businesses",
+     tags=["Assistant"])
+
 
 
 class ProfileIn(BaseModel):
@@ -25,15 +31,34 @@ class ChatIn(BaseModel):
 
 
 @router.post("/{business_id}/knowledge")
-def save_knowledge(business_id: str, profile: ProfileIn):
-    if len(business_id) < 8:
-        raise HTTPException(status_code=400, detail="invalid business id")
-    return knowledge.add_profile(business_id, profile.model_dump())
+def save_knowledge(
+    business_id: str,
+    profile: ProfileIn,
+    knowledge: KnowledgeService = Depends(get_knowledge_service),
+    ):
+        if len(business_id) < 8:
+             raise HTTPException(
+                  status_code=400,
+                  detail="invalid bussiness_id"
+             )
 
+        return knowledge.add_profile(
+             business_id,
+             profile.model_dump()
+        )
+
+    
 
 @router.post("/{business_id}/chat")
-def ask(business_id: str, payload: ChatIn):
-    result = chat.send_message(payload.question, business_id, payload.tone)
-    if not result.get("success"):
-        raise HTTPException(status_code=400, detail=result.get("message", "chat failed"))
-    return result
+def ask(
+    business_id: str,
+    payload: ChatIn,
+    chat: ChatService = Depends(get_chat_service),
+    ):
+        result = chat.send_message(payload.question,
+                                business_id,
+                                payload.tone)
+        if not result.get("success"):
+            raise HTTPException(status_code=400,
+                                detail=result.get("message", "chat failed"))
+        return result
